@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>راهنمای نصب و راه‌اندازی افزونه «قیمتکاو» ووکامرس</title>
+  <style>
+    body { font-family: Tahoma, 'Segoe UI', sans-serif; line-height: 1.8; color: #334155; max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    h1, h2, h3 { color: #0b1f3a; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 20px 0; }
+    .step { background: #e0f2fe; color: #0284c7; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+    code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; }
+    .shot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+    .shot-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px; text-align: center; }
+    .shot-card img { width: 100%; height: auto; border-radius: 6px; display: block; }
+    .shot-card span { display: block; font-size: 12px; color: #475569; margin-top: 6px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>راهنمای نصب و استفاده از افزونه «قیمتکاو»</h1>
+  <p>ممنون از اینکه افزونه استعلام قیمت و پیش‌فاکتور رسمی «قیمتکاو» را برای فروشگاه خود انتخاب کردید.</p>
+
+  <div class="box">
+    <h2>۱. نصب و فعال‌سازی افزونه</h2>
+    <p><span class="step">گام ۱</span> در پیشخوان وردپرس به <strong>افزونه‌ها > افزودن افزونه تازه</strong> بروید.</p>
+    <p><span class="step">گام ۲</span> روی دکمه <strong>بارگذاری افزونه</strong> کلیک کنید و فایل <code>woo-smart-quote.zip</code> را نصب و فعال نمایید.</p>
+    <p><span class="step">گام ۳</span> پس از فعال‌سازی، منوی <strong>«قیمتکاو»</strong> به نوار کناری پیشخوان اضافه می‌شود (افزونه دارای لایسنس رسمی راست‌چین با پیش‌نیاز <code>ionCube Loader</code> است).</p>
+  </div>
+
+  <div class="box">
+    <h2>۲. تنظیم دکمه استعلام و سبد شناور</h2>
+    <p>در منوی <strong>قیمتکاو > دکمه و ویجت شناور</strong> می‌توانید عنوان دکمه استعلام، نمایش در صفحات دسته‌بندی، ویجت شناور سبد استعلام و مخفی شدن دکمه خرید برای کالاهای بدون قیمت را تنظیم کنید.</p>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="shots/frontend-quote-button.png" alt="دکمه استعلام قیمت در صفحه محصول">
+        <span>نمای دکمه استعلام در صفحه محصول</span>
+      </div>
+      <div class="shot-card">
+        <img src="shots/floating-quote-drawer.png" alt="سبد شناور استعلام قیمت">
+        <span>سبد شناور و فرم ثبت استعلام</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>۳. مشخصات پیش‌فاکتور ۱۱ ستونی PDF</h2>
+    <p>در تب <strong>تنظیمات و مشخصات رسمی PDF</strong>، لوگوی شرکت، مهر و امضا، کد اقتصادی، شناسه ملی، شماره ثبت، نشانی و شماره شبا را وارد کنید تا پیش‌فاکتورهای PDF با مشخصات رسمی شما صادر شوند.</p>
+    <div class="shot-grid">
+      <div class="shot-card">
+        <img src="pdf-final-70.png" alt="پیش‌فاکتور ۱۱ ستونی PDF">
+        <span>نمونه پیش‌فاکتور ۱۱ ستونی PDF</span>
+      </div>
+      <div class="shot-card">
+        <img src="shots/quote-pricing.png" alt="میز قیمت‌گذاری در سفارش ووکامرس">
+        <span>قیمت‌گذاری اقلام و صدور پیش‌فاکتور</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>۴. اتصال به بله، ایتا و پیامک</h2>
+    <p>توکن ربات بله یا ایتا را در تب <strong>پیام‌رسان‌ها (اعلان کارشناسان)</strong> وارد کنید تا استعلام‌های جدید برای کارشناسان ارسال شوند. همچنین از تب <strong>ارسال به خریدار</strong> می‌توانید وب‌سرویس پیامک (فراز اس‌ام‌اس، کاوه‌نگار یا سفیر بله) را برای ارسال خودکار لینک پرداخت و پیش‌فاکتور به مشتری فعال کنید.</p>
+    <div class="shot-card" style="margin-top: 12px;">
+      <img src="shots/admin-dashboard.png" alt="پیشخوان مدیریت استعلام‌های قیمتکاو">
+      <span>داشبورد آماری و وضعیت استعلام‌ها در پیشخوان وردپرس</span>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>۵. اتصال اپلیکیشن اندروید</h2>
+    <p><span class="step">گام ۱</span> در پیشخوان وردپرس به تب <strong>قیمتکاو > اپلیکیشن همراه اندروید</strong> بروید و فایل <code>APK</code> را روی گوشی نصب کنید.</p>
+    <p><span class="step">گام ۲</span> اپلیکیشن را باز کرده و بارکد QR نمایش داده شده در همین صفحه را اسکن کنید تا گوشی شما به فروشگاه متصل شود.</p>
+    <div class="shot-card" style="margin-top: 12px;">
+      <img src="shots/admin-app-tab-live.png" alt="تب اپلیکیشن همراه اندروید و بارکد QR">
+      <span>دریافت فایل APK و بارکد QR اتصال سریع در پیشخوان</span>
+    </div>
+  </div>
+</body>
+</html>

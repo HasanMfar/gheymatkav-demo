@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>دفترچه راهنمای کاربری افزونه قیمتکاو</title>
+  <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../woo-smart-quote/lib/mpdf/fonts/Vazirmatn-Regular.ttf') format('truetype');
+      font-weight: 100 600;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('../woo-smart-quote/lib/mpdf/fonts/Vazirmatn-Bold.ttf') format('truetype');
+      font-weight: 700 900;
+      font-style: normal;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 13mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      color: #1A1917;
+      line-height: 1.82;
+      background: #FFFFFF;
+      font-size: 12.5px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Editorial Cover Header */
+    .header-box {
+      background: linear-gradient(145deg, #1B4D3E 0%, #14362B 58%, #0B241C 100%);
+      color: #FAF7F2;
+      padding: 22px 24px;
+      border-radius: 14px;
+      border-bottom: 3.5px solid #D4A857;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .header-main {
+      text-align: right;
+      flex: 1;
+    }
+    .header-tag {
+      display: inline-block;
+      background: rgba(212, 168, 87, 0.16);
+      border: 1px solid rgba(212, 168, 87, 0.52);
+      color: #F6DC9D;
+      padding: 2px 12px;
+      border-radius: 99px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #FAF7F2;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .header-sub {
+      color: #D8E4DE;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .header-logo {
+      flex-shrink: 0;
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: rgba(250, 247, 242, 0.06);
+      border: 1px solid rgba(212, 168, 87, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sections */
+    .section {
+      background: #FAF7F2;
+      border: 1px solid #DFD7C8;
+      border-top: 2.5px solid #1B4D3E;
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 13px;
+      page-break-inside: avoid;
+    }
+    .section-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #14362B;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #DFD7C8;
+      padding-bottom: 6px;
+    }
+    .step-item {
+      margin-bottom: 7px;
+      color: #2C2A26;
+    }
+    .step-num {
+      background: #1B4D3E;
+      color: #FAF7F2;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+    code {
+      background: #EAE3D5;
+      border: 1px solid #D5CCB9;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      color: #14362B;
+      font-size: 11px;
+      direction: ltr;
+      display: inline-block;
+    }
+    ul { padding-right: 18px; margin-top: 4px; color: #2C2A26; }
+    li { margin-bottom: 4px; }
+    strong { color: #14362B; font-weight: 800; }
+
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .shot-box {
+      background: #FFFFFF;
+      border: 1px solid #D8D0C0;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .shot-box img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      object-position: top center;
+      display: block;
+      border-radius: 5px;
+    }
+    .shot-cap {
+      font-size: 10.5px;
+      color: #4D4942;
+      margin-top: 5px;
+      font-weight: 700;
+    }
+    .shot-single {
+      margin-top: 10px;
+      background: #FFFFFF;
+      border: 1px solid #D8D0C0;
+      border-radius: 8px;
+      padding: 6px;
+      text-align: center;
+    }
+    .shot-single img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      object-position: top center;
+      display: inline-block;
+      border-radius: 5px;
+    }
+
+    /* Footer Note */
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1.5px solid #DFD7C8;
+      font-size: 11px;
+      color: #5C574F;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cover Header -->
+  <div class="header-box">
+    <div class="header-main">
+      <span class="header-tag">نسخه ۱.۰.۰ — ارائه شده در راست‌چین</span>
+      <h1 class="header-title">دفترچه راهنمای کاربری افزونه «قیمتکاو»</h1>
+      <p class="header-sub">استعلام قیمت، صدور پیش‌فاکتور ۱۱ ستونی PDF و اتصال به بله، ایتا و اپلیکیشن اندروید در ووکامرس</p>
+    </div>
+    <div class="header-logo">
+      <svg width="46" height="46" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(2, -2)">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M64 16 H88 C94.6 16 100 21.4 100 28 V52 C100 72.4 83.4 89 63 89 C42.6 89 26 72.4 26 52 C26 32.1 42.1 16 64 16 Z M63 27.5 C49.5 27.5 38.5 38.5 38.5 52 C38.5 65.5 49.5 76.5 63 76.5 C76.5 76.5 87.5 65.5 87.5 52 V32 C87.5 29.5 85.5 27.5 83 27.5 H63 Z" fill="#FAF7F2"/>
+          <circle cx="80" cy="35" r="5.5" fill="#F2CF7E"/>
+          <path d="M62 37 C63.2 46.5 66.5 49.8 76 51 C66.5 52.2 63.2 55.5 62 65 C60.8 55.5 57.5 52.2 48 51 C57.5 49.8 60.8 46.5 62 37 Z" fill="#F2CF7E"/>
+          <path d="M31.5 80.5 L16 96 C13.8 98.2 13.8 101.8 16 104 L18.5 106.5 C20.7 108.7 24.3 108.7 26.5 106.5 L42 91 C43.2 89.8 43.2 87.9 42 86.7 L35.8 80.5 C34.6 79.3 32.7 79.3 31.5 80.5 Z" fill="#F2CF7E"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Section 1: Installation -->
+  <div class="section">
+    <h2 class="section-title">۱. مراحل نصب و فعال‌سازی در وردپرس</h2>
+    <div class="step-item">
+      <span class="step-num">۱</span>
+      وارد پیشخوان وردپرس شوید و به مسیر <strong>افزونه‌ها &gt; افزودن افزونه تازه</strong> بروید.
+    </div>
+    <div class="step-item">
+      <span class="step-num">۲</span>
+      روی دکمه <strong>«بارگذاری افزونه»</strong> کلیک کنید و فایل <code>woo-smart-quote.zip</code> را انتخاب و نصب کنید.
+    </div>
+    <div class="step-item">
+      <span class="step-num">۳</span>
+      پس از نصب، روی <strong>«فعال‌کردن افزونه»</strong> کلیک کنید تا منوی <strong>«قیمتکاو»</strong> به نوار کناری وردپرس اضافه شود (فعال‌سازی مطابق سیستم لایسنس رسمی راست‌چین و با پیش‌نیاز <code>ionCube Loader</code> روی هاست انجام می‌شود).
+    </div>
+  </div>
+
+  <!-- Section 2: Display & Button -->
+  <div class="section">
+    <h2 class="section-title">۲. تنظیم دکمه استعلام و سبد شناور</h2>
+    <ul>
+      <li>از منوی <strong>قیمتکاو &gt; دکمه و ویجت شناور</strong> می‌توانید متن دکمه استعلام را تغییر دهید.</li>
+      <li>در همین تب می‌توانید نمایش دکمه در صفحات دسته‌بندی، ویجت شناور سبد استعلام و مخفی شدن خودکار دکمه خرید برای محصولات بدون قیمت را روشن یا خاموش کنید.</li>
+    </ul>
+    <div class="shot-grid">
+      <div class="shot-box">
+        <img src="shots/frontend-quote-button.png" alt="نمای دکمه استعلام قیمت در صفحه محصول">
+        <div class="shot-cap">دکمه «افزودن به سبد استعلام قیمت» در فروشگاه</div>
+      </div>
+      <div class="shot-box">
+        <img src="shots/floating-quote-drawer.png" alt="سبد شناور و فرم ثبت استعلام خریدار">
+        <div class="shot-cap">سبد شناور و فرم اعتبارسنجی موبایل خریدار</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Official Invoice Setup -->
+  <div class="section">
+    <h2 class="section-title">۳. مشخصات پیش‌فاکتور ۱۱ ستونی PDF</h2>
+    <ul>
+      <li>به تب <strong>«تنظیمات و مشخصات رسمی PDF»</strong> بروید و اطلاعات ثبتی فروشنده (نام شرکت، شناسه ملی، کد اقتصادی، شماره ثبت، کد پستی، تلفن، نشانی و شماره شبا) را وارد کنید.</li>
+      <li>تصویر لوگو و در صورت تمایل تصویر مهر و امضای خود را بارگذاری کنید (یا از مهر دایره‌ای خودکار افزونه استفاده کنید).</li>
+      <li>نمایش جدول ۱۱ ستونی استاندارد، مهلت اعتبار پیش‌فاکتور و شرایط تحویل و گارانتی نیز در همین تب قابل تنظیم است.</li>
+    </ul>
+    <div class="shot-single">
+      <img src="pdf-final-70.png" alt="نمونه پیش‌فاکتور ۱۱ ستونی PDF">
+      <div class="shot-cap">خروجی پیش‌فاکتور ۱۱ ستونی PDF با فونت وزیرمتن، مهر، امضا و بارکد QR پرداخت</div>
+    </div>
+  </div>
+
+  <!-- Section 4: Messengers & SMS -->
+  <div class="section">
+    <h2 class="section-title">۴. اتصال به بله، ایتا و وب‌سرویس پیامک</h2>
+    <ul>
+      <li><strong>پیام‌رسان‌ها (اعلان کارشناسان):</strong> توکن بازوی بله یا ایتایار و شناسه چت (Chat ID) مدیران را وارد کنید تا هر استعلام جدید همراه با فایل PDF به کارشناسان اطلاع داده شود.</li>
+      <li><strong>ارسال به خریدار:</strong> پنل پیامک خود (فراز اس‌ام‌اس، IPPanel، کاوه‌نگار یا سفیر بله) را تنظیم کنید تا بعد از قیمت‌گذاری، لینک پرداخت و پیش‌فاکتور برای شماره موبایل خریدار ارسال شود.</li>
+      <li><strong>ربات تعاملی و مسیریابی:</strong> در تب «ربات تعاملی» می‌توانید وبهوک بله و صندوق پیام‌های دریافتی را مدیریت کنید و در تب «مسیریابی» هر دسته‌بندی کالا را به کارشناس مربوطه متصل نمایید.</li>
+    </ul>
+  </div>
+
+  <!-- Section 5: Mobile App & Pricing -->
+  <div class="section">
+    <h2 class="section-title">۵. اپلیکیشن اندروید و قیمت‌گذاری استعلام‌ها</h2>
+    <div class="step-item">
+      <span class="step-num">۱</span>
+      از تب <strong>«اپلیکیشن همراه اندروید»</strong> فایل نصبی <code>APK</code> را دانلود و روی گوشی خود نصب کنید، سپس بارکد QR داخل صفحه را با اپلیکیشن اسکن کنید تا گوشی به فروشگاه متصل شود.
+    </div>
+    <div class="step-item">
+      <span class="step-num">۲</span>
+      برای قیمت‌گذاری از طریق وردپرس، سفارش را در <strong>ووکامرس &gt; سفارش‌ها</strong> باز کنید، در باکس «قیمت‌گذاری تفکیکی اقلام» نرخ واحد هر کالا را وارد کرده و دکمه <strong>«ذخیره قیمت‌ها و صدور پیش‌فاکتور»</strong> را بزنید.
+    </div>
+    <div class="shot-grid">
+      <div class="shot-box">
+        <img src="shots/admin-app-tab-live.png" alt="اتصال اپلیکیشن اندروید با اسکن بارکد QR">
+        <div class="shot-cap">دریافت APK و اسکن بارکد QR در تب اپلیکیشن همراه</div>
+      </div>
+      <div class="shot-box">
+        <img src="shots/quote-pricing.png" alt="میز قیمت‌گذاری تفکیکی اقلام در پیشخوان وردپرس">
+        <div class="shot-cap">قیمت‌گذاری اقلام و ارسال پیش‌فاکتور از صفحه سفارش</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    افزونه قیمتکاو — ارائه شده در راست‌چین همراه با ۶ ماه پشتیبانی رایگان از طریق تیکت
+  </div>
+
+</body>
+</html>
