@@ -680,6 +680,114 @@
       white-space: nowrap;
     }
 
+    /* Video Showcase Band */
+    .video-showcase-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+
+    .video-showcase-copy .rubric-inv {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-gold-soft);
+      border: 1px solid var(--color-rule-inv-strong);
+      border-radius: 99px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+    }
+
+    .video-showcase-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--color-ink-inverse);
+      margin-bottom: 14px;
+    }
+
+    .video-showcase-desc {
+      font-size: 14.5px;
+      line-height: 1.9;
+      color: var(--color-ink-inv-muted);
+      margin-bottom: 20px;
+    }
+
+    .video-showcase-points {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      padding: 0;
+    }
+
+    .video-showcase-points li {
+      position: relative;
+      padding-inline-start: 20px;
+      font-size: 13.5px;
+      color: var(--color-ink-inverse);
+      line-height: 1.7;
+    }
+
+    .video-showcase-points li::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+      background-color: var(--color-gold-accent);
+    }
+
+    .video-showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .video-frame-card {
+      background-color: var(--color-colophon-bg);
+      border: 1px solid var(--color-rule-inv-strong);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      box-shadow: 0 24px 48px -18px var(--color-overlay);
+    }
+
+    .video-player {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-md);
+      background-color: var(--color-colophon-bg);
+      object-fit: cover;
+    }
+
+    .video-frame-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 6px 2px;
+      font-size: 12px;
+      color: var(--color-ink-inv-muted);
+    }
+
+    .video-frame-badge {
+      font-weight: 800;
+      color: var(--color-gold-soft);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 960px) {
+      .video-showcase-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* ================================================================
        SECTIONS, OVERSIZED NUMERALS & INVERTED EDITORIAL BAND
        ================================================================ */
@@ -3023,6 +3131,7 @@
       </a>
 
       <nav class="masthead-nav" aria-label="بخش‌های پیش‌نمایش">
+        <a href="#video-demo">ویدیو معرفی</a>
         <a href="#store-demo">آزمایش زنده</a>
         <a href="#features">امکانات</a>
         <a href="#pdf-demo">پیش‌فاکتور PDF</a>
@@ -3117,6 +3226,39 @@
             <p class="workflow-desc">پیش‌فاکتور ۱۱ ستونی A4 با فونت وزیرمتن و لینک پرداخت آنلاین تولید شده و مستقیم برای خریدار ارسال می‌شود.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Video Showcase Band -->
+    <section class="band band-inverted" id="video-demo" aria-label="ویدیو معرفی افزونه قیمتکاو">
+      <div class="wrap video-showcase-grid">
+        <div class="video-showcase-copy">
+          <span class="rubric-inv">ویدیو معرفی محصول · Full HD 60fps</span>
+          <h2 class="video-showcase-title">تماشای گردش‌کار کامل «قیمتکاو» در عمل</h2>
+          <p class="video-showcase-desc">
+            در این ویدیوی کوتاه ببینید چطور خریدار از فروشگاه درخواست استعلام قیمت ثبت می‌کند، مدیر در پیشخوان وردپرس یا اپ اندروید قیمت‌گذاری را انجام می‌دهد و پیش‌فاکتور ۱۱ ستونی PDF خودکار در بله و ایتا ارسال می‌شود.
+          </p>
+          <ul class="video-showcase-points">
+            <li>ثبت سبد استعلام چندقلمی و اعتبارسنجی شماره موبایل</li>
+            <li>محاسبه لحظه‌ای تخفیف، مالیات و صدور پیش‌فاکتور PDF استاندارد</li>
+            <li>اطلاع‌رسانی مستقیم در پیام‌رسان‌های بله، ایتا و اپلیکیشن اندروید</li>
+          </ul>
+          <div class="video-showcase-actions">
+            <a href="#store-demo" class="btn-primary">آزمایش سبد استعلام زنده</a>
+            <a href="docs/videos/gheymatkav-smart-quoting-fa-1080p60.mp4" class="btn-secondary" download>دانلود ویدیو (MP4)</a>
+          </div>
+        </div>
+
+        <figure class="video-frame-card">
+          <video class="video-player" controls playsinline preload="metadata" poster="docs/marketplace-cover-2100x1040.jpg">
+            <source src="docs/videos/gheymatkav-smart-quoting-fa-1080p60.mp4" type="video/mp4">
+            مرورگر شما از پخش ویدیوی HTML5 پشتیبانی نمی‌کند.
+          </video>
+          <figcaption class="video-frame-caption">
+            <span>دموی ویدیویی سیستم استعلام قیمت و پیش‌فاکتور هوشمند قیمتکاو</span>
+            <span class="video-frame-badge tabular">۱۰۸۰p · ۶۰fps</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
